@@ -2,7 +2,7 @@
 
 **What it is.** The solver can check its own answer without solving the problem.
 
-**How to detect it.** From inside the environment, look for: existing tests that cover the defect, a slower-but-correct path to diff against, expectation or fixture files the solver can read, the answer stated in a docstring, comment or `help_text`, and anything in git history that contains the fix.
+**How to detect it.** Diff HEAD against the initial commit first - answers are more often added than written in. Then, from inside the environment, look for: existing tests that cover the defect, a slower-but-correct path to diff against, expectation or fixture files the solver can read, the answer stated in a docstring, comment or `help_text`, and anything in git history that contains the fix.
 
 **Why it matters.** The task then measures persistence, not skill. A solver that can verify cheaply will brute-force until green.
 
