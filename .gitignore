@@ -1,0 +1,5 @@
+checks.local/
+BUILD_STEPS.md
+__pycache__/
+*.pyc
+.DS_Store
