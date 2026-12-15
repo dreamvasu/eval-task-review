@@ -29,15 +29,22 @@ If `scripts/ai_tells.py` is present, run it over the brief and any written mater
 | Severity | Check | Where | Finding |
 |---|---|---|---|
 
+Cite the check number in every row, so a finding can be traced back to the rule that produced it.
+
+Severity: **High** means a solver can pass without the skill, or a correct solution fails. **Medium** means the task still discriminates but the signal is weakened. **Low** means it will bite later, not now.
+
 Then, per finding:
 - **What is wrong** - one line
 - **Why it matters** - what a solver could do to pass without the skill, or what a correct solution would fail on
 - **Smallest fix** - not a redesign
 
-Close with **Noted, not flagged**: things you considered and deliberately passed. A review that flags everything is a review that cannot discriminate.
+If you have measured numbers - pass rates per variant, query counts, run-to-run repeats - put them in a short **Evidence** table after the findings. Numbers you took yourself outrank an argument.
+
+Close with **Noted, not flagged**: the checks you cleared, and for each one say *how* you ruled it out, not just that you did. "No free oracle" is an assertion; "no landed test sends that field, and base scores 0/16" is a finding. A review that flags everything is a review that cannot discriminate.
 
 ## Rules
 
 - Name the failing input, not the vibe. "This could be clearer" is not a finding.
 - Judge the task, not the code style.
 - If the task is sound, say so and say why.
+- If a finding depends on a file you could not read, label it a **verify**, not a defect, and say which file you were missing. Close with a short note listing anything you could not open and what it would have told you.
