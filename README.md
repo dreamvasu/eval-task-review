@@ -37,7 +37,42 @@ Pure standard library. No dependencies.
 
 ## Worked example
 
-<!-- TODO: paste one real task in, and the unedited review the skill produced. --> <!-- Pick a task that LOOKS fine. A tidy input makes any skill look easy. -->
+Run against [ShopLite](https://github.com/benjamin0825/ShopLite), a public Django take-home with twenty tasks. It looks fine. A tidy input makes any skill look easy, so this one is deliberately a task set that reads as professional.
+
+**Input:** the repo at HEAD, plus its `TASKS.md`.
+
+**Output,** excerpted from the review the skill produced:
+
+> **Verdict: Do not use as-is.** The repo at HEAD is not the assessment that `TASKS.md` describes. Nine of twenty tasks are now wholly or largely pre-answered inside the environment a candidate receives.
+>
+> | Severity | Check | Where | Finding |
+> |---|---|---|---|
+> | High | 01 | `NOTES.md:45-56` | An "Issues noticed" table names root cause, file and fix for BE-1, BE-3, BE-4, BE-8, BE-9 |
+> | High | 01 | `6df50a6` | A complete frontend implementation is committed; FE-1 and FE-3 pass on an empty diff |
+> | High | 01 | `apps/catalog/models.py:36` | `help_text="Internal purchase cost. Business-confidential."` is BE-9's answer in the source the solver is already reading |
+> | High | 05 | whole repo | No verifier. The candidate writes the regression tests that prove their own fix |
+> | High | 07 | BE-4 | "stock can never be oversold ... two customers at the same moment" has no graded case, and `select_for_update` is a no-op on the project's SQLite config |
+>
+> **BE-4's concurrency bullet cannot be satisfied on the stated stack (check 07).** The repo is SQLite, and Django's `select_for_update()` is a no-op there; a candidate who writes the correct row-locking checkout cannot demonstrate it, and one who writes a plain `transaction.atomic()` looks identical. This is the one genuinely senior requirement in the backend track and it is the one with no possible graded case.
+> *Smallest fix:* reduce the bullet to "explain your approach in NOTES.md", or add a Postgres service and a `TransactionTestCase` with two threads.
+>
+> **Evidence**
+>
+> | Probe | Result |
+> |---|---|
+> | BE-1: two adds of qty 1 | cart quantity = **1** (bug live) |
+> | BE-3: stock 2, POST quantity 10 | cart quantity = **10** (oversell live) |
+> | BE-9: anonymous `GET /api/products/` | exposes `cost_price`, `is_active`, `created_at`, `updated_at` |
+> | BE-8: list page with 31 products | **6 queries** - flat, no N+1, the stated defect is already fixed |
+>
+> **Noted, not flagged**
+>
+> - **Check 04** - nothing to flag because there is no verifier to be vacuous. The 16 existing tests assert real behaviour; they are narrow, not false.
+> - **Check 09** - `ai_tells.py` reports 37 signals, but 35 are typography and the two register hits are section headers. No structure-layer signal. Consistent with a typeset source, which the check names as a legitimate cause. Not a finding.
+>
+> **Verify, not defects:** `.gitignore` reserves `evaluator/` - "never share with candidates" - and that directory is not in this clone. If it holds a hidden suite, two findings soften considerably. I would want to see it before finalising.
+
+The useful part is not that it found bugs. It is that the task reads as professional, the reference solution passes, and nine of twenty tasks are answered inside the repo the candidate is handed.
 
 ## What it will not do
 
