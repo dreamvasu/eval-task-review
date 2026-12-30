@@ -37,7 +37,7 @@ Pure standard library. No dependencies.
 
 ## Worked example
 
-Run against [ShopLite](https://github.com/benjamin0825/ShopLite), a public Django take-home with twenty tasks. It looks fine. A tidy input makes any skill look easy, so this one is deliberately a task set that reads as professional.
+Run against ShopLite, a public Django take-home with twenty tasks. It is not linked on purpose: the public repo was later found to hide a code-execution loader, so don't clone it. The task set itself looks fine. A tidy input makes any skill look easy, so this one is deliberately a task set that reads as professional.
 
 **Input:** the repo at HEAD, plus its `TASKS.md`.
 
